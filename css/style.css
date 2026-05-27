@@ -1,0 +1,63 @@
+/* Improve scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.dark ::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 5px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* Corrigir sobreposição de cabeçalho fixo em links de âncora */
+html {
+    scroll-padding-top: 5rem; /* Height of the header */
+}
+
+/* Estilos personalizados do Swiper */
+.product-swiper {
+    padding-bottom: 3rem !important;
+}
+
+.swiper-pagination-bullet {
+    background-color: #94a3b8 !important;
+    opacity: 0.5 !important;
+}
+
+.swiper-pagination-bullet-active {
+    background-color: #2563eb !important;
+    opacity: 1 !important;
+}
+
+.dark .swiper-pagination-bullet {
+    background-color: #475569 !important;
+}
+
+.dark .swiper-pagination-bullet-active {
+    background-color: #3b82f6 !important;
+}
+
+/* Desative as setas padrão do swiper, pois estamos usando setas personalizadas */
+.swiper-button-next::after,
+.swiper-button-prev::after {
+    display: none;
+}

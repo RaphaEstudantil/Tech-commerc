@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Commerce Solutions | Modernização Tecnológica</title>
+    <meta name="description" content="A Tech Commerce Solutions atua na venda de computadores, notebooks, periféricos, equipamentos gamer e infraestrutura de TI.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Swiper CSS para o Carrossel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <i class="ph-fill ph-cpu text-4xl text-brand-600 dark:text-brand-500"></i>
+                    <span class="font-bold text-xl tracking-tight">TechCommerce</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Início</a>
+                    <a href="#servicos" class="font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Serviços</a>
+                    <a href="#produtos" class="font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Produtos</a>
+                    <a href="#sobre" class="font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Sobre Nós</a>
+                </nav>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" aria-label="Alternar Tema">
+                        <i id="theme-icon" class="ph ph-moon text-2xl"></i>
+                    </button>
+                    <!-- Botão de Contato -->
+                    <a href="#contato" class="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2 rounded-full font-medium transition-all transform hover:scale-105 shadow-lg shadow-brand-500/30">
+                        Contato
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="mobile-theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                        <i id="mobile-theme-icon" class="ph ph-moon text-2xl"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2 focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#inicio" class="block px-3 py-2 rounded-md font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Início</a>
+                <a href="#servicos" class="block px-3 py-2 rounded-md font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Serviços</a>
+                <a href="#produtos" class="block px-3 py-2 rounded-md font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Produtos</a>
+                <a href="#sobre" class="block px-3 py-2 rounded-md font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Sobre Nós</a>
+                <a href="#contato" class="block px-3 py-2 mt-4 text-center rounded-md font-medium bg-brand-600 text-white">Contato</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-20">
+        <!-- Section Principal -->
+        <section id="inicio" class="relative bg-brand-50 dark:bg-slate-800 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-100 to-transparent dark:from-brand-900/20 dark:to-transparent opacity-50"></div>
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-24 lg:py-32 flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 text-center lg:text-left mb-12 lg:mb-0">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
+                        Impulsione seu futuro com a <span class="text-brand-600 dark:text-brand-400">Tech Commerce Solutions</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Fornecemos a melhor tecnologia em computadores, notebooks, periféricos e infraestrutura de TI para levar o seu negócio ou gameplay ao próximo nível.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                        <a href="#produtos" class="bg-brand-600 hover:bg-brand-700 text-white px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 shadow-lg shadow-brand-500/30 flex items-center justify-center gap-2">
+                            Conheça nossos produtos <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                        <a href="#servicos" class="bg-white dark:bg-slate-800 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 px-8 py-4 rounded-full font-bold text-lg transition-all shadow-sm">
+                            Nossos Serviços
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <!-- Image Placeholder -->
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=1000&auto=format&fit=crop" alt="Setup Gamer e de Trabalho moderno" class="w-full h-auto object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Serviços Section -->
+        <section id="servicos" class="py-20 bg-white dark:bg-slate-900">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold mb-4 text-brand-600 dark:text-brand-400 uppercase tracking-widest text-sm">O Que Fazemos</h2>
+                    <h3 class="text-4xl md:text-5xl font-extrabold mb-4">Nossos Serviços Especializados</h3>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Oferecemos soluções completas em hardware e serviços de TI para atender todas as suas necessidades tecnológicas.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Card 1 -->
+                    <div class="group bg-slate-50 dark:bg-slate-800 p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700 hover:-translate-y-2">
+                        <div class="w-14 h-14 bg-brand-100 dark:bg-brand-900/30 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph-duotone ph-desktop text-3xl text-brand-600 dark:text-brand-400"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Venda de Computadores</h4>
+                        <p class="text-slate-600 dark:text-slate-400">Desktops e Notebooks de alta performance para uso pessoal e corporativo, das melhores marcas do mercado.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="group bg-slate-50 dark:bg-slate-800 p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700 hover:-translate-y-2">
+                        <div class="w-14 h-14 bg-brand-100 dark:bg-brand-900/30 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph-duotone ph-wrench text-3xl text-brand-600 dark:text-brand-400"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Assistência Técnica</h4>
+                        <p class="text-slate-600 dark:text-slate-400">Manutenção preventiva e corretiva, formatação, limpeza, troca de peças e suporte especializado.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="group bg-slate-50 dark:bg-slate-800 p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700 hover:-translate-y-2">
+                        <div class="w-14 h-14 bg-brand-100 dark:bg-brand-900/30 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph-duotone ph-game-controller text-3xl text-brand-600 dark:text-brand-400"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Equipamentos Gamer</h4>
+                        <p class="text-slate-600 dark:text-slate-400">Hardware de ponta, periféricos iluminados, cadeiras ergonômicas e monitores de alta taxa de atualização.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="group bg-slate-50 dark:bg-slate-800 p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700 hover:-translate-y-2">
+                        <div class="w-14 h-14 bg-brand-100 dark:bg-brand-900/30 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph-duotone ph-hard-drives text-3xl text-brand-600 dark:text-brand-400"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Infraestrutura de TI</h4>
+                        <p class="text-slate-600 dark:text-slate-400">Projetos de rede, servidores, segurança da informação e soluções em nuvem para empresas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Produtos com Carrosel -->
+        <section id="produtos" class="py-20 bg-slate-50 dark:bg-slate-800/50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div class="max-w-2xl">
+                        <h2 class="text-3xl font-bold mb-2 text-brand-600 dark:text-brand-400 uppercase tracking-widest text-sm">Catálogo</h2>
+                        <h3 class="text-4xl md:text-5xl font-extrabold">Produtos em Destaque</h3>
+                    </div>
+                    <div class="mt-6 md:mt-0 flex gap-2">
+                        <!-- Navegação customizada para o Carrosel -->
+                        <button class="swiper-button-prev-custom w-12 h-12 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-white hover:bg-brand-50 dark:hover:bg-brand-900/30 transition-colors shadow-sm">
+                            <i class="ph-bold ph-arrow-left text-xl"></i>
+                        </button>
+                        <button class="swiper-button-next-custom w-12 h-12 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-white hover:bg-brand-50 dark:hover:bg-brand-900/30 transition-colors shadow-sm">
+                            <i class="ph-bold ph-arrow-right text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Swiper -->
+                <div class="swiper product-swiper pb-10">
+                    <!-- Lógica no script.js irá popular este wrapper -->
+                    <div class="swiper-wrapper" id="products-container">
+                        <!-- Espaços reservados para o esqueleto durante o carregamento -->
+                        <div class="swiper-slide">
+                            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700 h-[400px] animate-pulse">
+                                <div class="h-48 bg-slate-200 dark:bg-slate-700"></div>
+                                <div class="p-6">
+                                    <div class="h-6 bg-slate-200 dark:bg-slate-700 rounded w-3/4 mb-4"></div>
+                                    <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-1/2 mb-6"></div>
+                                    <div class="h-10 bg-slate-200 dark:bg-slate-700 rounded w-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Sobre -->
+        <section id="sobre" class="py-20 bg-white dark:bg-slate-900">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2">
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1000&auto=format&fit=crop" alt="Equipe Tech Commerce" class="w-full h-auto object-cover">
+                            <div class="absolute inset-0 bg-brand-600/20 mix-blend-multiply"></div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <h2 class="text-3xl font-bold mb-4 text-brand-600 dark:text-brand-400 uppercase tracking-widest text-sm">Nossa História</h2>
+                        <h3 class="text-4xl font-extrabold mb-6">Sobre a Tech Commerce</h3>
+                        <p class="text-lg text-slate-600 dark:text-slate-400 mb-8">
+                            Nascemos com o propósito de democratizar o acesso à tecnologia de alta performance. Com mais de 10 anos de mercado, somos referência na venda de equipamentos e prestação de serviços de TI.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="mt-1 w-12 h-12 bg-brand-100 dark:bg-brand-900/30 rounded-full flex-shrink-0 flex items-center justify-center">
+                                    <i class="ph-fill ph-target text-2xl text-brand-600 dark:text-brand-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2">Missão</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Prover soluções tecnológicas inovadoras e produtos de qualidade superior, garantindo a satisfação e o sucesso de nossos clientes.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="mt-1 w-12 h-12 bg-brand-100 dark:bg-brand-900/30 rounded-full flex-shrink-0 flex items-center justify-center">
+                                    <i class="ph-fill ph-eye text-2xl text-brand-600 dark:text-brand-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2">Visão</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Ser reconhecida nacionalmente como a principal parceira estratégica em tecnologia e infraestrutura de TI.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="mt-1 w-12 h-12 bg-brand-100 dark:bg-brand-900/30 rounded-full flex-shrink-0 flex items-center justify-center">
+                                    <i class="ph-fill ph-diamond text-2xl text-brand-600 dark:text-brand-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2">Valores</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Inovação, Ética, Qualidade, Foco no Cliente e Excelência no Atendimento.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contato" class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand Info -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <i class="ph-fill ph-cpu text-4xl text-brand-500"></i>
+                        <span class="font-bold text-xl text-white tracking-tight">TechCommerce</span>
+                    </div>
+                    <p class="text-slate-400 mb-6">A sua parceira ideal em tecnologia. Produtos de alta performance e serviços especializados para impulsionar seu sucesso.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors">
+                            <i class="ph-fill ph-instagram-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors">
+                            <i class="ph-fill ph-facebook-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors">
+                            <i class="ph-fill ph-linkedin-logo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Navegação</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#inicio" class="hover:text-brand-400 transition-colors">Início</a></li>
+                        <li><a href="#servicos" class="hover:text-brand-400 transition-colors">Serviços</a></li>
+                        <li><a href="#produtos" class="hover:text-brand-400 transition-colors">Produtos</a></li>
+                        <li><a href="#sobre" class="hover:text-brand-400 transition-colors">Sobre Nós</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contato -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Contato</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-phone text-brand-500 text-xl mt-1"></i>
+                            <div>
+                                <span class="block">Telefone</span>
+                                <a href="tel:+5592999999999" class="hover:text-brand-400 transition-colors">(92) 99999-9999</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-envelope text-brand-500 text-xl mt-1"></i>
+                            <div>
+                                <span class="block">E-mail</span>
+                                <a href="mailto:contato@techcommerce.com.br" class="hover:text-brand-400 transition-colors">contato@techcommerce.com.br</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Endereço -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Endereço</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-map-pin text-brand-500 text-xl mt-1"></i>
+                            <span class="leading-relaxed">R. Mitiko, 397 - Parque Dez de Novembro<br>Manaus - AM, 69054-674</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-slate-500">
+                    &copy; <span id="year"></span> Tech Commerce Solutions. Todos os direitos reservados.
+                </p>
+                <p class="text-sm text-slate-500">
+                    Desenvolvido para Estudo de Caso.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Custom Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>
